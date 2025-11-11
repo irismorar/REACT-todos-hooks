@@ -1,0 +1,111 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #222a32;
+  background-color: #eae3dd;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.app-container {
+  width: 60%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+h1 {
+  font-size: 6rem;
+}
+
+header > input[type="text"] {
+  font-size: 3rem;
+  padding: 2rem 3rem;
+  width: 50rem;
+  outline: none;
+  background-color: hsla(0, 100%, 0%, .07);
+  color: #222a32;
+  box-shadow: 10px 5px 5px hsla(0, 100%, 0%, .5);
+}
+
+header > input[type="text"]::placeholder {
+  color: #222a32;
+  opacity: .3;
+  font-style: italic;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  width: 50rem;
+  margin: 0 auto;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 2.5rem;
+  font-weight: 600;
+  padding: 1rem 0;
+}
+
+li > section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+input[type="checkbox"] {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  cursor: pointer;
+}
+
+.delete-todo-button {
+  width: 4rem;
+  height: 4rem;
+  visibility: hidden;
+  border: none;
+  background-color: transparent;
+}
+
+li:hover .delete-todo-button {
+  visibility: visible;
+  cursor: pointer;
+}
+
+footer {
+  font-size: 1.5rem;
+  margin: 0 auto;
+  padding: 1rem 0;
+  width: 50rem; 
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filters-container {
+  display: flex;
+  gap: .5rem;
+}
+
+.filters-container button {
+  padding: .5rem 1rem;
+}
+
+.filters-container button:hover {
+  cursor: pointer;
+}
+
+button[data-isActive="true"] {
+  background-color: hsla(0, 100%, 0%, .1);
+  color:#222a32;
+}
+
+footer div:last-child:hover {
+cursor: pointer;
+text-decoration: underline;
+}
