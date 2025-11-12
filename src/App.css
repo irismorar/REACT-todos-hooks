@@ -6,85 +6,136 @@ body {
   margin: 0;
   color: #222a32;
   background-color: #eae3dd;
-  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .app-container {
-  width: 60%;
+  width: clamp(50rem, 50%, 90rem);
   margin: 0 auto;
-  text-align: center;
 }
 
 h1 {
   font-size: 6rem;
 }
 
-header > input[type="text"] {
-  font-size: 3rem;
-  padding: 2rem 3rem;
-  width: 50rem;
-  outline: none;
-  background-color: hsla(0, 100%, 0%, .07);
-  color: #222a32;
-  box-shadow: 10px 5px 5px hsla(0, 100%, 0%, .5);
+.create-todo-container {
+  margin: 0 auto;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+  justify-content: space-between;
 }
 
-header > input[type="text"]::placeholder {
+.create-todo-container > input[type="text"] {
+  flex: 1;
+  font-size: 2.5rem;
+  height: 7rem;
+  padding: 1rem 2rem;
+  background-color: hsla(0, 100%, 0%, .07);
+  color: #222a32;
+  box-shadow: .5rem .5rem 0 hsla(0, 0%, 0%, .1);
+  border-radius: .5rem;
+  border: 1px solid hsla(0, 0%, 0%, .5);
+}
+
+.create-todo-container > input[type="text"]::placeholder {
   color: #222a32;
   opacity: .3;
   font-style: italic;
 }
 
+.create-todo-container > select {
+  width: auto;
+  height: 7rem;
+  border: none;
+  background-color: hsla(0, 100%, 0%, .1);
+  color: #333;
+  font-size: 1.8rem;
+  padding: 1rem 2rem;
+  box-shadow: .5rem .5rem 0 hsla(0, 0%, 0%, .1);
+  border-radius: .5rem;
+  border: 1px solid hsla(0, 0%, 0%, .2);
+}
+
+.add-todo-button {
+  width: auto;
+  height: 7rem;
+  background-color: hsla(0, 100%, 0%, .1);
+  color:#333;
+  font-size: 1.8rem;
+  padding: 1rem 2rem;
+  box-shadow: .5rem .5rem 0 hsla(0, 0%, 0%, .1);
+  border-radius: .5rem;
+  border: 1px solid hsla(0, 0%, 0%, .2);
+}
+
 ul {
   list-style: none;
   padding: 0;
-  width: 50rem;
   margin: 0 auto;
+}
+
+.edit-input {
+  font-size: 2.2rem;
+  padding: 0 3rem;
 }
 
 li {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 2.5rem;
-  font-weight: 600;
-  padding: 1rem 0;
+  gap: .5rem;
+  padding: 1.5rem 0;
+  border-bottom: .5px solid hsla(0, 100%, 0%, .1);
 }
 
-li > section {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+li > div:first-child {
+  width: 3rem;
 }
 
 input[type="checkbox"] {
-  width: 2rem;
-  height: 2rem;
+  width: 1.8rem;
+  height: 1.8rem;
   padding: 0;
   cursor: pointer;
 }
 
-.delete-todo-button {
-  width: 4rem;
-  height: 4rem;
-  visibility: hidden;
-  border: none;
-  background-color: transparent;
+li label {
+  flex: 1;
+  font-size: 2.2rem;
+  font-weight: 300;
 }
 
-li:hover .delete-todo-button {
-  visibility: visible;
-  cursor: pointer;
+li .priority {
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  opacity: .3;
+}
+
+li div:last-child button {
+  opacity: 0;
+  width: 4rem;
+  height: 4rem;
+  border: none;
+  background-color: transparent;
+  transition: opacity .2s ease;
+}
+
+li:hover div:last-child button {
+  opacity: 1;
 }
 
 footer {
   font-size: 1.5rem;
-  margin: 0 auto;
-  padding: 1rem 0;
-  width: 50rem; 
+  margin: 2rem auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.remaining-todos-container {
+  font-weight: 600;
 }
 
 .filters-container {
@@ -93,19 +144,21 @@ footer {
 }
 
 .filters-container button {
-  padding: .5rem 1rem;
+  padding: 1rem 1.5rem;
+  color: #222a32;
+  border-radius: .5rem;
+  border-width: 1px;
+  border-color: transparent;
+  background-color: transparent;
 }
 
-.filters-container button:hover {
-  cursor: pointer;
-}
-
-button[data-isActive="true"] {
-  background-color: hsla(0, 100%, 0%, .1);
+button[data-isactive="true"] {
+  border-color: hsla(0, 0%, 0%, .3);
   color:#222a32;
+  box-shadow: .2rem .2rem 0 hsla(0, 0%, 0%, .1);
 }
 
 footer div:last-child:hover {
-cursor: pointer;
-text-decoration: underline;
+  cursor: pointer;
+  text-decoration: underline;
 }

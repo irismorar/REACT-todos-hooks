@@ -4,19 +4,30 @@ export function useTodos() {
   const [todos, setTodos] = useState([]);
   const [userInput, setUserInput] = useState("");
   const [filter, setFilter] = useState("all"); // "active", "completed"
+  const [isEditingTodoId, setIsEditingTodoId] = useState(null);
+  const [todoPriority, setTodoPriority] = useState("");
 
   const changeUserInput = useCallback((newText) => {
     setUserInput(newText);
   }, []);
 
   const createTodo = useCallback(() => {
+    if (userInput.trim() === "") {
+      return;
+    }
     const newTodos = [
       ...todos,
-      { id: crypto.randomUUID(), text: userInput.trim(), completed: false },
+      {
+        id: crypto.randomUUID(),
+        text: userInput.trim(),
+        completed: false,
+        priority: todoPriority,
+      },
     ];
     setTodos(newTodos);
     setUserInput("");
-  }, [todos, userInput]);
+    setTodoPriority("");
+  }, [todos, userInput, todoPriority]);
 
   const editTodo = useCallback(
     (id, newText) => {
@@ -99,7 +110,11 @@ export function useTodos() {
     setFilterCompleted,
     itemsLeft,
     clearCompletedTodos,
+    setIsEditingTodoId,
+    setTodoPriority,
+    todoPriority,
     userInput,
+    isEditingTodoId,
     todos,
     filter,
     filteredTodos,
